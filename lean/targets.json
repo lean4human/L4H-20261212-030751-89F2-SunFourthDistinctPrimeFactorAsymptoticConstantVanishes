@@ -24,6 +24,30 @@
           "value": "确定这一加法常数，可以判定按不同素因子个数加权的和中，主振荡项是否涵盖全部不衰减的部分。"
         }
       },
+      "review": {
+        "boundary_cases": "The term at one has empty prime support and contributes one. At integral cutoffs the endpoint is included. At positive infinity the cutoff eventually exceeds two and the logarithm used as a complex power base is positive.",
+        "correspondence": {
+          "conclusion": "The target asks whether the complex residual after subtracting the prescribed oscillatory term tends to zero as the real cutoff tends to positive infinity. The error in the first expansion tends to zero, so this is equivalent to vanishing of the lowercase constant.",
+          "correspondence": "The natural floor gives the integer cutoff, the factorization support counts distinct primes, and the prime subtype indexes the Euler product. Complex power agrees with the real logarithm convention for the positive bases used in the limit.",
+          "definitions": "The weight is the negative imaginary unit raised to the number of distinct prime divisors. The leading coefficient is the Euler product in Theorem One dot Two at the negative imaginary unit, divided by the corresponding gamma factor.",
+          "hypotheses": "The cutoff is real and at least two in the displayed expansion. The fixed exponent has real part zero and satisfies the bound in Theorem One dot Two. The Lean real cutoff is eventually at least two at positive infinity.",
+          "reviewer": "site-review-03hHiu1X-31xSyhggWBnRtsS6B1oKgbJ5JwRr2yKzxU",
+          "scope": "The target is the lowercase fourth order proposal in Remark One dot Three. The two third order proposals and the starred fourth order proposal have their own constants. Broadhurst’s credited modulus evaluation concerns the starred leading coefficient.",
+          "source_statement": "The first sentence of Remark One dot Three on page six of Sun’s author version thirteen tentatively proposes that the lowercase fourth order constant vanishes. The first expansion in Equation One dot Seventeen fixes its meaning."
+        },
+        "dependencies": "Definition One dot One and Equation One dot Two give the weight. Theorem One dot Two supplies the coefficient. Theorem One dot Four and the first expansion in Equation One dot Seventeen identify the limit of the residual.",
+        "domains": "The cutoff is real, the summation variable is a positive integer, the Euler product ranges over all natural primes, and the weights, coefficient and limit are complex.",
+        "evidence": {
+          "audit_sha256": "dd01d8cc17d6d8200f0f0c2806baea81f43b2780aeeca849467973605087a4f6",
+          "owner_pull_request": 1,
+          "proposal_sha256": "d0fbe3ef71e00d2e213f372d8aa43afabc88eee331d3a769e18c3167c21cedcf"
+        },
+        "nonvacuity": "The real filter at positive infinity is nontrivial, and every sufficiently large real cutoff determines a finite nonempty sum. The residual involves the coefficient prescribed by the paper.",
+        "preparer": "site-publication-533c5f09b7a923566a440fea3a680764fd80af40",
+        "reviewer": "site-review-03hHiu1X-31xSyhggWBnRtsS6B1oKgbJ5JwRr2yKzxU",
+        "source_sha256": "b2840b70b563925f2bdfa98070993d7505177e3ed0875d8994670eb8b59a078c",
+        "target_digest": "88da51df799f1fdeac613d45ed2d5b9a242630d0b621cfbb4d72dd4e74b1ca1e"
+      },
       "source": {
         "authors": [
           "Zhi-Wei Sun"
@@ -34,7 +58,7 @@
         "revision": "533c5f09b7a923566a440fea3a680764fd80af40",
         "sha256": "b2840b70b563925f2bdfa98070993d7505177e3ed0875d8994670eb8b59a078c"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "88da51df799f1fdeac613d45ed2d5b9a242630d0b621cfbb4d72dd4e74b1ca1e"
     }
   }
