@@ -1,0 +1,49 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At one the support is empty, so its weight and its harmonic term both equal one. A cutoff that is itself an integer includes that integer.",
+      "clause": "weighted-harmonic-sum",
+      "conclusion": "The finite sum is the unstarred weighted harmonic sum in the first fourth order expansion, with the negative imaginary unit as the base of the weight.",
+      "definitions": "The cardinality of the prime factorization support counts each distinct prime divisor once, and division is by the positive integer cast into the complex numbers.",
+      "dependencies": "Definition One dot One supplies the weight through Equation One dot Two, and Theorem One dot Four supplies the summation convention for the harmonic sum.",
+      "hypotheses": "The expansion is stated from real cutoff two onward. In this range the natural floor gives the upper integer bound, with one as the lower bound.",
+      "nonvacuity": "Every real cutoff at least two includes the terms at one and two, and these cutoffs occur arbitrarily far out along the limiting filter.",
+      "quantifiers": "For each real cutoff used in the residual, the sum covers each positive integer at most that cutoff exactly once. The fourth order parameter is fixed.",
+      "scope_and_credit": "Sun’s unstarred weight counts distinct prime divisors. The starred weight counts the total number with multiplicity and gives the companion question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The least prime is two, so its prime minus one denominator is one and its power base is one half. The gamma argument has real part one and gamma is finite and nonzero there.",
+      "clause": "euler-product-coefficient",
+      "conclusion": "The defined coefficient is the unstarred leading coefficient in the first expansion of Equation One dot Seventeen, with the ordinary complex power on positive real bases.",
+      "definitions": "At the negative imaginary unit, each local factor has the same rational linear term and complex power as in Sun’s coefficient. The full product is divided once by gamma at one minus the imaginary unit.",
+      "dependencies": "Theorem One dot Two gives the product for the unstarred coefficient. Complex gamma, complex exponentiation on positive real bases and the prime-indexed product supply the Lean definitions.",
+      "hypotheses": "The fixed exponent has real part zero, in the range of Theorem One dot Two. Every indexing prime is at least two, so the prime minus one is positive and the complex power has a positive real base.",
+      "nonvacuity": "The first order reciprocal-prime terms in the two parts of each local factor cancel. The deviations from one are bounded by a constant times the inverse square of the prime, so the prime product converges.",
+      "quantifiers": "The Euler product runs over all natural primes with each prime represented once by its subtype value. The coefficient is independent of the real cutoff.",
+      "scope_and_credit": "Sun gives this Euler product. Broadhurst’s evaluation applies to the modulus of the starred leading coefficient, which belongs to the companion expansion.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At positive infinity the cutoff is eventually at least two. The real logarithm is then strictly positive, which fixes the complex power branch and makes smaller real inputs irrelevant to the limit.",
+      "clause": "vanishing-additive-constant",
+      "conclusion": "The residual tends to the lowercase fourth order constant by the expansion. Uniqueness of the complex limit identifies its vanishing with the asserted convergence to complex zero.",
+      "definitions": "The residual subtracts the leading coefficient times the negative imaginary power of the real logarithm from the unstarred weighted harmonic sum.",
+      "dependencies": "Theorem One dot Four, first expansion in Equation One dot Seventeen, supplies the vanishing error. Its proof in Section Four identifies the lowercase constant with the unstarred constant of Theorem One dot Two.",
+      "hypotheses": "Sun’s first fourth order expansion has error bounded in modulus by a constant times the reciprocal logarithm for all sufficiently large cutoffs. That error tends to zero.",
+      "nonvacuity": "The real positive infinity filter has arbitrarily large cutoffs, and the complete finite sum and fixed main term enter the residual at all such cutoffs.",
+      "quantifiers": "The limit is as the real cutoff tends to positive infinity, with convergence in the complex numbers. The fixed residual is tested against every neighborhood of complex zero.",
+      "scope_and_credit": "Sun tentatively proposes vanishing in the first sentence of Remark One dot Three. The distinct starred constant is mentioned separately, and the credited Broadhurst evaluation concerns its leading term.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "d0fbe3ef71e00d2e213f372d8aa43afabc88eee331d3a769e18c3167c21cedcf",
+  "repository": "lean4human/L4H-20261212-030751-89F2-SunFourthDistinctPrimeFactorAsymptoticConstantVanishes",
+  "reviewer_operation": "site-review-03hHiu1X-31xSyhggWBnRtsS6B1oKgbJ5JwRr2yKzxU",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Sun states the independent lowercase fourth order proposal in the first sentence of Remark One dot Three. Definition One dot One and Theorem One dot Four fix the finite sum and Theorem One dot Two fixes its coefficient. The first expansion in Equation One dot Seventeen identifies the constant uniquely because its error tends to zero. The Lean target uses the same real cutoff at positive infinity and the same complex residual, so asking for its limit to be zero gives exactly the requested vanishing. The other constants in the remark and the Broadhurst modulus evaluation concern distinct clauses and coefficients.",
+  "source_digest": "b2840b70b563925f2bdfa98070993d7505177e3ed0875d8994670eb8b59a078c",
+  "target_id": "proposition"
+}
