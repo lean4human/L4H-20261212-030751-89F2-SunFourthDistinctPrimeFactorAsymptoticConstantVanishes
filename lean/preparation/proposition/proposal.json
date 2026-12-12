@@ -1,0 +1,87 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For real $x\\ge 2$, put\n$$\nV_4(x)=\\sum_{1\\le n\\le x}\\frac{(-i)^{\\omega(n)}}{n},\n\\qquad",
+      "id": "weighted-harmonic-sum",
+      "lean_fragment": "      (Finset.sum (Finset.Icc 1 (Nat.floor x)) fun n =>\n        z ^ n.factorization.support.card / (n : ℂ)) -",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\mathcal F(-i)=\\frac{1}{\\Gamma(1-i)}\n\\prod_{p\\ \\mathrm{prime}}\n\\left(1-\\frac{i}{p-1}\\right)\\left(1-\\frac1p\\right)^{-i}.\n$$\nHere $n$ ranges over the positive integers, $\\omega(n)$ counts distinct prime divisors, and $\\Gamma$ is the gamma function. The symbol $i$ denotes the imaginary unit. Complex powers of a positive real base use its real logarithm.",
+      "id": "euler-product-coefficient",
+      "lean_fragment": "  let z : ℂ := -Complex.I\n  let leadingCoefficient : ℂ :=\n    (tprod fun p : {p : ℕ // Nat.Prime p} =>\n      (1 + z / ((p.val : ℂ) - 1)) *\n        Complex.cpow (1 - 1 / (p.val : ℂ)) z) / Complex.Gamma (1 + z)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Sun tentatively suggests that the lowercase constant $c_4$ vanishes. Theorem 1.4 defines this constant through the unstarred expansion\n$$\nV_4(x)=\\mathcal F(-i)(\\log x)^{-i}+c_4+O\\!\\left(\\frac{1}{\\log x}\\right)\n\\qquad (x\\to+\\infty).\n$$\nDoes $c_4=0$? Equivalently, does the following limit identity hold?\n$$\n\\lim_{x\\to+\\infty}\\left(V_4(x)-\\mathcal F(-i)(\\log x)^{-i}\\right)=0\n$$",
+      "id": "vanishing-additive-constant",
+      "lean_fragment": "  Filter.Tendsto\n    (fun x : ℝ =>\n      (Finset.sum (Finset.Icc 1 (Nat.floor x)) fun n =>\n        z ^ n.factorization.support.card / (n : ℂ)) -\n        leadingCoefficient * Complex.cpow (Real.log x : ℂ) z)\n    Filter.atTop (nhds (0 : ℂ))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-533c5f09b7a923566a440fea3a680764fd80af40",
+  "reading": {
+    "en": {
+      "contribution": "The target expresses the residual of the unstarred fourth order sum as a complex limit. The weighting and leading coefficient follow the definitions and asymptotic expansion in the paper.",
+      "credit": "Zhi-Wei Sun proved the asymptotic expansion and tentatively proposed the vanishing of its lowercase constant. Sun credits D. Broadhurst with evaluating the modulus of the leading coefficient in the starred expansion.",
+      "motivation": "Determining the additive constant decides whether the leading oscillation accounts for the whole persistent part of the harmonic sum weighted by the number of distinct prime divisors.",
+      "statement": "Sun tentatively suggests that the lowercase constant $c_4$ vanishes. Theorem 1.4 defines this constant through the unstarred expansion\n$$\nV_4(x)=\\mathcal F(-i)(\\log x)^{-i}+c_4+O\\!\\left(\\frac{1}{\\log x}\\right)\n\\qquad (x\\to+\\infty).\n$$\nDoes $c_4=0$? Equivalently, does the following limit identity hold?\n$$\n\\lim_{x\\to+\\infty}\\left(V_4(x)-\\mathcal F(-i)(\\log x)^{-i}\\right)=0\n$$\n\nIn the same remark, Sun credits D. Broadhurst with the evaluation $|\\mathcal H(-i)|=\\sqrt{(\\sinh\\pi)\\pi/15}$. This is the modulus of the leading coefficient in the starred expansion, whose sum counts prime factors with multiplicity.",
+      "title": "Does the asymptotic constant in Sun’s fourth weighted harmonic sum vanish?"
+    },
+    "zh": {
+      "contribution": "冻结命题将四阶非星号加权和去除主项后的残差写为复数极限，权重、求和范围及主项系数均沿用论文的定义和渐近展开。",
+      "credit": "孙智伟证明了渐近展开，并试探性地提出其中的小写常数为零。孙智伟将星号展开式主项系数模长的求值归功于 D. Broadhurst。",
+      "motivation": "确定这一加法常数可以判定按不同素因子个数加权的调和求和中，主振荡项是否涵盖全部不衰减的部分。",
+      "statement": "孙智伟试探性地提出小写常数 $c_4$ 可能为零。定理 1.4 通过不带星号的渐近式确定该常数\n$$\nV_4(x)=\\mathcal F(-i)(\\log x)^{-i}+c_4+O\\!\\left(\\frac{1}{\\log x}\\right)\n\\qquad (x\\to+\\infty).\n$$\n是否有 $c_4=0$？等价地，下面的极限等式是否成立？\n$$\n\\lim_{x\\to+\\infty}\\left(V_4(x)-\\mathcal F(-i)(\\log x)^{-i}\\right)=0\n$$\n\n在同一备注中，孙智伟将公式 $|\\mathcal H(-i)|=\\sqrt{(\\sinh\\pi)\\pi/15}$ 归功于 D. Broadhurst。这是带星号的渐近式中主项系数的模长，其中素因子按重数计。",
+      "title": "孙智伟的四阶加权调和求和中，渐近常数是否为零？"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-030751-89F2-SunFourthDistinctPrimeFactorAsymptoticConstantVanishes",
+  "review_scope": {
+    "boundary_cases": "The term at one has empty prime support and contributes one. At integral cutoffs the endpoint is included. At positive infinity the cutoff eventually exceeds two and the logarithm used as a complex power base is positive.",
+    "correspondence": {
+      "conclusion": "The target asks whether the complex residual after subtracting the prescribed oscillatory term tends to zero as the real cutoff tends to positive infinity. The error in the first expansion tends to zero, so this is equivalent to vanishing of the lowercase constant.",
+      "correspondence": "The natural floor gives the integer cutoff, the factorization support counts distinct primes, and the prime subtype indexes the Euler product. Complex power agrees with the real logarithm convention for the positive bases used in the limit.",
+      "definitions": "The weight is the negative imaginary unit raised to the number of distinct prime divisors. The leading coefficient is the Euler product in Theorem One dot Two at the negative imaginary unit, divided by the corresponding gamma factor.",
+      "hypotheses": "The cutoff is real and at least two in the displayed expansion. The fixed exponent has real part zero and satisfies the bound in Theorem One dot Two. The Lean real cutoff is eventually at least two at positive infinity.",
+      "reviewer": "site-review-03hHiu1X-31xSyhggWBnRtsS6B1oKgbJ5JwRr2yKzxU",
+      "scope": "The target is the lowercase fourth order proposal in Remark One dot Three. The two third order proposals and the starred fourth order proposal have their own constants. Broadhurst’s credited modulus evaluation concerns the starred leading coefficient.",
+      "source_statement": "The first sentence of Remark One dot Three on page six of Sun’s author version thirteen tentatively proposes that the lowercase fourth order constant vanishes. The first expansion in Equation One dot Seventeen fixes its meaning."
+    },
+    "dependencies": "Definition One dot One and Equation One dot Two give the weight. Theorem One dot Two supplies the coefficient. Theorem One dot Four and the first expansion in Equation One dot Seventeen identify the limit of the residual.",
+    "domains": "The cutoff is real, the summation variable is a positive integer, the Euler product ranges over all natural primes, and the weights, coefficient and limit are complex.",
+    "nonvacuity": "The real filter at positive infinity is nontrivial, and every sufficiently large real cutoff determines a finite nonempty sum. The residual involves the coefficient prescribed by the paper.",
+    "preparer": "site-publication-533c5f09b7a923566a440fea3a680764fd80af40",
+    "reviewer": "site-review-03hHiu1X-31xSyhggWBnRtsS6B1oKgbJ5JwRr2yKzxU",
+    "source_sha256": "b2840b70b563925f2bdfa98070993d7505177e3ed0875d8994670eb8b59a078c",
+    "target_digest": "88da51df799f1fdeac613d45ed2d5b9a242630d0b621cfbb4d72dd4e74b1ca1e"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Zhi-Wei Sun"
+    ],
+    "locator": "Author version thirteen, page six, the first sentence of Remark One dot Three. The first expansion in Equation One dot Seventeen defines the lowercase constant.",
+    "path": "README.md",
+    "prior_credit": "Sun proved the asymptotic expansion in Theorem One dot Four and tentatively proposed the vanishing of its lowercase constant. In the second sentence of Remark One dot Three, Sun credits D. Broadhurst with the evaluation of the modulus of the leading coefficient in the starred expansion.",
+    "revision": "533c5f09b7a923566a440fea3a680764fd80af40",
+    "sha256": "b2840b70b563925f2bdfa98070993d7505177e3ed0875d8994670eb8b59a078c"
+  },
+  "source_digest": "b2840b70b563925f2bdfa98070993d7505177e3ed0875d8994670eb8b59a078c",
+  "sources": {
+    "README.md": {
+      "sha256": "b2840b70b563925f2bdfa98070993d7505177e3ed0875d8994670eb8b59a078c"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  let z : ℂ := -Complex.I\n  let leadingCoefficient : ℂ :=\n    (tprod fun p : {p : ℕ // Nat.Prime p} =>\n      (1 + z / ((p.val : ℂ) - 1)) *\n        Complex.cpow (1 - 1 / (p.val : ℂ)) z) / Complex.Gamma (1 + z)\n  Filter.Tendsto\n    (fun x : ℝ =>\n      (Finset.sum (Finset.Icc 1 (Nat.floor x)) fun n =>\n        z ^ n.factorization.support.card / (n : ℂ)) -\n        leadingCoefficient * Complex.cpow (Real.log x : ℂ) z)\n    Filter.atTop (nhds (0 : ℂ))\n",
+    "state": "preparing",
+    "target_digest": "88da51df799f1fdeac613d45ed2d5b9a242630d0b621cfbb4d72dd4e74b1ca1e"
+  },
+  "target_id": "proposition"
+}
